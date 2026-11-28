@@ -125,7 +125,7 @@ The constants are explicit safe bounds, not optimal finite-size constants. Both 
 
 ### Proof from the capacity bounds
 
-Set $`q=\lfloor n/4\rfloor`$. Strict circuit locality gives $`D\ge k`$ for an exact implementation. It also gives this bound under (2) when $`\epsilon<1`$: if $`D<k`$, two orthogonal inputs at one site produce the same reduced output at their target site, whereas the ideal outputs are orthogonal. The triangle inequality then requires $`\epsilon\ge1`$.
+Set $`q=\lfloor n/4\rfloor`$. Strict circuit locality gives $`D\ge k`$ for an exact implementation. It also gives this bound under (2) when $`\epsilon<1`$: if $`D\lt k`$, two orthogonal inputs at one site produce the same reduced output at their target site, whereas the ideal outputs are orthogonal. The triangle inequality then requires $`\epsilon\ge1`$.
 
 If $`D\ge q+1`$, then $`D>n/4\ge F/4`$. Otherwise $`D\le q`$, so $`k\le q`$ by the propagation bound. The [exact capacity theorem](exact_capacity.md) gives
 
@@ -143,7 +143,7 @@ and the [product-pure finite-error theorem](approximate_capacity.md) gives
 Dm\ge nk.
 ```
 
-If $`m=0`$, either inequality excludes this shallow branch. If $`m>0`$, use $`F\le nk/m`$ when $`m<n`$; for $`m\ge n-1`$, the direct bound $`D\ge k=F`$ already suffices. These observations prove the lower bounds in (4) and (5), including the small rings with $`q=0`$.
+If $`m=0`$, either inequality excludes this shallow branch. If $`m>0`$, use $`F\le nk/m`$ when $`m\lt n`$; for $`m\ge n-1`$, the direct bound $`D\ge k=F`$ already suffices. These observations prove the lower bounds in (4) and (5), including the small rings with $`q=0`$.
 
 The [constructions](constructions.md) give, with $`a=\min(m,n)`$,
 
@@ -157,7 +157,7 @@ n-1,&m=0,\\[2mm]
 \end{cases}
 ```
 
-They return the initialized work exactly. For $`1\le m<n`$, the elementary bounds $`\lceil n/m\rceil+1\le n/m+2`$ and $`m+1\le2m`$ give (8) $`\le6F`$. For $`m\ge n`$, the bound $`2k`$ suffices. This proves both upper bounds.
+They return the initialized work exactly. For $`1\le m\lt n`$, the elementary bounds $`\lceil n/m\rceil+1\le n/m+2`$ and $`m+1\le2m`$ give (8) $`\le6F`$. For $`m\ge n`$, the bound $`2k`$ suffices. This proves both upper bounds.
 
 ## Capacity and placement are separate
 
