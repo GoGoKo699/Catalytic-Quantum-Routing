@@ -45,7 +45,7 @@ The corresponding exact theorem allows an arbitrary fixed, possibly mixed and sp
 
 **Lemma.** For $`1\le k\le\lfloor n/2\rfloor`$, condition (1) implies $`D\ge k`$. The same conclusion holds for any fixed initialized state, even without a return promise, whenever the reduced data/borrowed channel has diamond error less than one.
 
-**Proof.** Suppose $`D<k`$. Choose an output data site $`j`$ and change only input data site $`j-k`$ between two orthogonal pure states. Fix every other input register. Since the graph distance between these sites is $`k`$, the backward light cone of $`S_j`$ excludes $`S_{j-k}`$. The implemented output marginal on $`S_j`$ is therefore the same state $`\omega`$ for both inputs. This remains true if the initialized registers are entangled among themselves: their state is fixed independently of the changed data input.
+**Proof.** Suppose $`D\lt k`$. Choose an output data site $`j`$ and change only input data site $`j-k`$ between two orthogonal pure states. Fix every other input register. Since the graph distance between these sites is $`k`$, the backward light cone of $`S_j`$ excludes $`S_{j-k}`$. The implemented output marginal on $`S_j`$ is therefore the same state $`\omega`$ for both inputs. This remains true if the initialized registers are entangled among themselves: their state is fixed independently of the changed data input.
 
 The two ideal output marginals on $`S_j`$ are orthogonal states $`\phi_0`$ and $`\phi_1`$. Contractivity under taking a marginal, followed by the triangle inequality, gives
 

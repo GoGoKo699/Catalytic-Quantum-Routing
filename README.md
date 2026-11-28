@@ -59,6 +59,14 @@ Two exact constructions give the upper bound:
 
 The implementation uses the shallower circuit. For an arbitrary anchor pattern with largest cyclic spacing $`g`$, the counterflow schedule has depth $`k(g+1)`$. Its complete action is a data translation and the opposite permutation of the anchor registers. Any initialized state invariant under that ancillary permutation is returned, including identical mixed product states.
 
+### Run the right shift
+
+1. **Choose the schedule.** Compare the depths in the table. For [counterflow](science/constructions.md#one-step-with-arbitrary-anchors), place up to one initialized qubit per site at the balanced anchors given in the [placement rule](science/constructions.md#balanced-placement-and-the-frontier). Initialize them in the same pure state, independently of the data and borrowed registers. Leave extra work registers idle.
+2. **Run a counterflow step.** First swap each anchor qubit with the data register at its site, all in parallel. Each segment runs from the data site just right of one anchor through the next anchor's data site. In parallel across segments, sweep adjacent SWAPs from each segment's right end to its left end, advancing one edge per round and stopping finished segments. In the last layer, swap each anchor qubit with the data register one site to its right. Reduce site indices around the ring and repeat the step `k` times.
+3. **Run the path alternative when chosen.** Label the first `n − k` input registers `A₁` through `Aᵤ`, with `u = n − k`, and the last `k` registers `B₁` through `Bₖ`. For each `Aᵢ` and `Bⱼ`, schedule the adjacent SWAP on the zero-based edge `(i+j−2, i+j−1)` in round `u−i+j`. Apply each round's disjoint SWAPs together. The [path schedule](science/constructions.md#an-ancilla-free-schedule) leaves all workspace idle.
+
+The outputs stay on the ring. Data move right by the requested distance, the prepared anchor state returns, and borrowed registers remain untouched. There is no measurement or classical outcome to decode. The table counts online gates and depth; charge one parallel preparation layer if initialization is included.
+
 Layers contain gates on disjoint registers; different registers at one physical site may participate simultaneously. On-site gates count toward depth. The model has no intermediate measurements, resets, teleportation, or long-range gates. The [construction account](science/constructions.md) also explains the constant overhead for ancillas attached as side leaves.
 
 ## Read the scientific account

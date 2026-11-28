@@ -9,7 +9,7 @@ The opposite-flow construction for densely supplied work is a standard way to im
 Choose $`a`$ distinct anchor sites,
 
 ```math
-0\le b_0<b_1<\cdots<b_{a-1}<n,
+0\le b_0\lt b_1<\cdots\lt b_{a-1}\lt n,
 \qquad 1\le a\le n.
 ```
 
@@ -42,7 +42,7 @@ Here $`T_S`$ moves each data input one site to the right, and $`C_A`$ moves the 
 The circuit has three parts:
 
 1. In one layer, swap $`S_{b_j}`$ with $`A_j`$ at every anchor.
-2. For rounds $`r=1,\ldots,g-1`$, and every segment with $`r<g_j`$, swap
+2. For rounds $`r=1,\ldots,g-1`$, and every segment with $`r\lt g_j`$, swap
    $`S_{b_{j+1}-r}`$ with $`S_{b_{j+1}-r+1}`$. Different segments operate in parallel.
 3. In one layer, swap $`A_j`$ with $`S_{b_j+1}`$ for every anchor.
 
@@ -191,7 +191,7 @@ k\max\left\{1,\frac{n}{m+1}\right\}
 \right\},
 ```
 
-equation (6) implies $`D_{\rm upper}\le6F`$. For $`m=0`$, the statement follows from $`F=n`$. For $`1\le m<n`$,
+equation (6) implies $`D_{\rm upper}\le6F`$. For $`m=0`$, the statement follows from $`F=n`$. For $`1\le m\lt n`$,
 
 ```math
 \left\lceil\frac nm\right\rceil+1

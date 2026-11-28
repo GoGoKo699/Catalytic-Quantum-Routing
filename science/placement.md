@@ -57,7 +57,7 @@ D\ge k,
 D\ge\left\lceil\frac{g(C)}4\right\rceil.
 ```
 
-More locally, if $`4D<n`$, there cannot be an initialized-work-free interval of $`4D`$ consecutive sites.
+More locally, if $`4D\lt n`$, there cannot be an initialized-work-free interval of $`4D`$ consecutive sites.
 
 The lower bound is independent of every initialized and borrowed local dimension. In particular, arbitrarily large borrowed registers and arbitrarily large initialized registers outside the empty interval do not change it.
 
@@ -71,7 +71,7 @@ The quantitative input is Proposition 4.10 of [RWW2022](../references/RELATED_WO
 
 The [constant-error light-cone lemma](approximate_capacity.md#a-light-cone-bound-at-constant-error) applies to (1), so $`D\ge k\ge1`$.
 
-Suppose, for contradiction, that $`4D<n`$ and an empty interval of $`4D`$ sites exists. Label those sites by integer representatives
+Suppose, for contradiction, that $`4D\lt n`$ and an empty interval of $`4D`$ sites exists. Label those sites by integer representatives
 
 ```math
 I=[u,u+4D),
@@ -79,7 +79,7 @@ I=[u,u+4D),
 X=[u+D,u+3D).
 ```
 
-Thus $`X`$ contains two adjacent blocks of $`D`$ sites, and its radius-$`D`$ neighborhood is contained in $`I`$. Since $`4D<n`$, these representatives are injective on the ring. There is at least one site outside this causal neighborhood, providing an explicit seam for the infinite-chain lifting below.
+Thus $`X`$ contains two adjacent blocks of $`D`$ sites, and its radius-$`D`$ neighborhood is contained in $`I`$. Since $`4D\lt n`$, these representatives are injective on the ring. There is at least one site outside this causal neighborhood, providing an explicit seam for the infinite-chain lifting below.
 
 For every operator $`O`$ supported on the full data and borrowed algebra of $`X`$, strict circuit locality gives
 
@@ -150,13 +150,13 @@ Block the infinite chain into intervals of $`D`$ physical sites, starting at the
 
 That proposition gives equal indices. But $`\alpha`$ has index zero because it is finite depth, whereas $`\beta`$ has nonzero index. This is the contradiction.
 
-The condition $`4D<n`$ was needed only to make the chosen causal neighborhood injective and leave a seam. The proof claims no contradiction from a neighborhood that covers or overlaps itself around the entire ring.
+The condition $`4D\lt n`$ was needed only to make the chosen causal neighborhood injective and leave a seam. The proof claims no contradiction from a neighborhood that covers or overlaps itself around the entire ring.
 
 ### 5. Convert the local obstruction into a spacing bound
 
-If $`C\ne\varnothing`$ and $`g(C)>4D`$, the largest empty gap contains $`g(C)-1\ge4D`$ sites. Also $`4D<g(C)\le n`$. The local contradiction applies, so $`g(C)\le4D`$.
+If $`C\ne\varnothing`$ and $`g(C)>4D`$, the largest empty gap contains $`g(C)-1\ge4D`$ sites. Also $`4D\lt g(C)\le n`$. The local contradiction applies, so $`g(C)\le4D`$.
 
-If $`C=\varnothing`$ and $`D<n/4`$, any $`4D`$ consecutive sites give the same contradiction. Thus $`D\ge\lceil n/4\rceil`$. These two cases prove (2). $`\square`$
+If $`C=\varnothing`$ and $`D\lt n/4`$, any $`4D`$ consecutive sites give the same contradiction. Thus $`D\ge\lceil n/4\rceil`$. These two cases prove (2). $`\square`$
 
 ## Consequences for support density
 
@@ -199,7 +199,7 @@ r\in\{0,1,\ldots,n\}:
 \right\},
 ```
 
-with $`R_k=+\infty`$ if $`M<k`$. Then every circuit satisfying that theorem obeys
+with $`R_k=+\infty`$ if $`M\lt k`$. Then every circuit satisfying that theorem obeys
 
 **Equation (7).**
 

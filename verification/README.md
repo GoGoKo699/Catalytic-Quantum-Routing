@@ -35,7 +35,7 @@ The checks also count depth and gates directly and compare them with the formula
 
 | Domain | Cases |
 |---|---:|
-| Every nonempty anchor subset for $`2\le n\le9`$, every $`1\le k<n`$ | 7,136 |
+| Every nonempty anchor subset for $`2\le n\le9`$, every $`1\le k\lt n`$ | 7,136 |
 | Every path rotation for $`2\le n\le64`$ | 2,016 |
 | Balanced circuits for $`2\le n\le32`$, $`0\le m\le2n`$, $`1\le k\le\lfloor n/2\rfloor`$ | 11,440 |
 | Balanced maximum-gap identities | 527 |
@@ -65,9 +65,9 @@ The arbitrary-subset enumeration is exponential in its first limit.
 | Rank cases with $`k=\lfloor n/4\rfloor`$ | 1,225 |
 | Both equalities at once | 97 |
 | Touching disjoint patches with $`n=4D`$ | 25 |
-| Injective causal neighborhoods with $`4D<n`$ | 1,200 |
+| Injective causal neighborhoods with $`4D\lt n`$ | 1,200 |
 
-The equality $`D=\lfloor n/4\rfloor`$ is permitted by the capacity proofs. The index-based gap proof uses the different, strict condition $`4D<n`$ to leave an injective neighborhood and a seam. The program checks both conventions explicitly.
+The equality $`D=\lfloor n/4\rfloor`$ is permitted by the capacity proofs. The index-based gap proof uses the different, strict condition $`4D\lt n`$ to leave an injective neighborhood and a seam. The program checks both conventions explicitly.
 
 ## Proof dependencies that are not numerical checks
 

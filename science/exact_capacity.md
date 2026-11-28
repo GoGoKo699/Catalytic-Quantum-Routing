@@ -129,7 +129,7 @@ The factors in one layer commute because their registers are disjoint. Deleting 
 W_0=G_D\cdots G_1=W_L\otimes W_{L^c}.
 ```
 
-Let $`G_{<t}=G_{t-1}\cdots G_1`$, with $`G_{<1}=I`$. An exact telescoping identity gives
+Let $`G_{\lt t}=G_{t-1}\cdots G_1`$, with $`G_{<1}=I`$. An exact telescoping identity gives
 
 **Equation (5).**
 
@@ -137,7 +137,7 @@ Let $`G_{<t}=G_{t-1}\cdots G_1`$, with $`G_{<1}=I`$. An exact telescoping identi
 W_0^\dagger W
 =
 \prod_{t=D}^{1}
-G_{<t}^\dagger C_tG_{<t},
+G_{\lt t}^\dagger C_tG_{\lt t},
 ```
 
 where larger $`t`$ appears farther left. A crossing gate at cut $`c`$ initially acts only on sites $`c-1,c`$. Conjugating it through $`t-1`$ internal layers enlarges its support to at most
@@ -298,7 +298,7 @@ The explicit upper circuits and their sharper depth and SWAP counts are given in
 
 For completeness, the propagation lower bound $`D\ge k`$ follows by changing one data input whose destination is $`k`$ sites away. At smaller depth, its destination cannot depend on that input. Pre-existing correlations in the fixed initialized state do not permit signaling outside this circuit light cone.
 
-If $`D\ge q+1`$, then $`D>n/4\ge F/4`$. Otherwise, $`D\le q`$ and the propagation bound implies $`k\le q`$, so Theorem 1 applies. For $`m=0`$ it rules out this second case. For $`1\le m<n`$, it gives $`D\ge nk/(12m)\ge F/12`$. For $`m\ge n`$, $`F=k`$ and propagation suffices. This proves the lower bound in (11), including $`n=2,3`$.
+If $`D\ge q+1`$, then $`D>n/4\ge F/4`$. Otherwise, $`D\le q`$ and the propagation bound implies $`k\le q`$, so Theorem 1 applies. For $`m=0`$ it rules out this second case. For $`1\le m\lt n`$, it gives $`D\ge nk/(12m)\ge F/12`$. For $`m\ge n`$, $`F=k`$ and propagation suffices. This proves the lower bound in (11), including $`n=2,3`$.
 
 If the data and each initialized register instead have the same dimension $`d`$, the same result holds with $`m`$ counting initialized $`d`$-level registers: both sides of (2) acquire the same factor $`\log_2d`$. For unequal ancillary dimensions, Theorem 1 remains valid with the bit capacity $`M`$; the qubit frontier should not be reinterpreted as a count of unequal registers.
 
