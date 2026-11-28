@@ -1,0 +1,14 @@
+{
+  "README.md": [
+    "Run the right shift"
+  ],
+  "science/constructions.md": [
+    "One step with arbitrary anchors",
+    "Translation by several sites and catalyst return",
+    "An ancilla-free schedule",
+    "Balanced placement and the frontier"
+  ],
+  "learning/farrelly_bridge.md": [
+    "3. A complete sparse counterflow example"
+  ]
+}
