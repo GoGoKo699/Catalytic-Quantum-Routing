@@ -217,11 +217,11 @@ Read [the learning route](README.md) for orientation, [the model](../science/mod
 
 **Central question:** What exactly is optimized, and under which common physical rules?
 
-**Understanding target:** Assemble the data operation, nearest-neighbor depth, initialized capacity, placement freedom, arbitrary borrowed work, and return accuracy into one well-defined problem. Identify the separate exact and product-pure approximate models.
+**Understanding target:** Assemble the data operation, nearest-neighbor depth, initialized capacity, arbitrary borrowed work, and return accuracy into one well-defined problem. Distinguish optimizing placement from prescribing every site capacity, and identify the separate exact and product-pure approximate models.
 
 **Dependencies and story role:** [M06](#m06), [M08](#m08), [M10](#m10), [M11](#m11), [M12](#m12), [M13](#m13). This integrates both prerequisite strands before the project-specific arguments begin.
 
-**Conceptual connection:** A resource statement must retain its quantifiers: the frontier optimizes placement and initialized state, while each implementation must handle every allowed data-and-borrowed input.
+**Conceptual connection:** A resource statement must retain its quantifiers: the total-capacity frontier optimizes placement and initialized state, the profile theorem keeps site capacities fixed, and every implementation must handle every allowed data-and-borrowed input.
 
 **Source pointers:** [Model and optimal depth](../science/model.md); [the attained frontier](../science/model.md#the-attained-frontier).
 
@@ -397,15 +397,15 @@ Read [the learning route](README.md) for orientation, [the model](../science/mod
 
 **Phase:** Narrative and innovation.
 
-**Central question:** Why does equal total workspace not imply equal routing depth for different layouts?
+**Central question:** How can a local capacity condition determine and attain depth for an entire prescribed layout?
 
-**Understanding target:** Distinguish total qubit capacity, the number of occupied sites, the largest empty spacing, and the capacity in every short window. Explain how concentrated work may satisfy a total budget while leaving a spatial bottleneck.
+**Understanding target:** Define $`R_k(\mathbf m)`$ through the capacity in every cyclic window. Explain why the spectral lower bound gives the scale $`\min\{n,\max(k,R_k)\}`$, and how short blocks containing $`k`$ initialized qubits attain it. Connect borrowed-rail endpoint exchanges, relocation, save–rotate–receive, and inverse relocation to the complete data-and-work permutation.
 
-**Dependencies and story role:** [M16](#m16), [M23](#m23), [M24](#m24), [M25](#m25). The capacity and gap results are combined without mixing their assumptions.
+**Dependencies and story role:** [M16](#m16), [M17](#m17), [M18](#m18), [M23](#m23), [M24](#m24), [M25](#m25). Local capacity and exact register routing combine into a matching prescribed-layout theorem.
 
-**Conceptual connection:** The one-site shift has a matching largest-gap scale when the anchor states can be chosen. For general $`k`$, the local necessary condition does not establish a matching optimum for every irregular profile.
+**Conceptual connection:** At full joint-output error below one, the profile law holds for known product-pure work. The compiler restores every borrowed label, while cycling selected identical initialized states. It charges $`O(nk)`$ borrowed width and SWAPs and permits parallel local register operations; no arbitrary-mixed-state approximate profile theorem follows.
 
-**Source pointers:** [Support density](../science/placement.md#consequences-for-support-density); [local capacity and fixed placement](../science/placement.md#local-capacity-for-product-pure-work); [amount and location of work](../science/interpretation.md#the-amount-and-location-of-work).
+**Source pointers:** [Profile theorem and complete construction](../science/prescribed_capacity.md); [local spectral condition](../science/placement.md#local-capacity-for-product-pure-work); [worked profile bridge](farrelly_bridge.md#8-use-all-the-capacity-at-a-fixed-layout).
 
 <a id="m27"></a>
 ### M27. The frontier for every ring size
@@ -429,13 +429,13 @@ Read [the learning route](README.md) for orientation, [the model](../science/mod
 
 **Central question:** In which regime does initialized capacity reveal a constraint missed by distance and spacing?
 
-**Understanding target:** Explain the linear-depth, intermediate-throughput, and propagation-limited regimes. Interpret $`n=L^2`$, $`k=m=L`$: travel distance and balanced anchor spacing are order $`L`$, yet optimal depth is order $`L^2`$.
+**Understanding target:** Explain the linear-depth, intermediate-throughput, and propagation-limited regimes. Contrast $`n=s^2,k=m=s`$, which requires depth $`\Theta(s^2)`$, with a fixed layout having $`s`$ initialized qubits at each of $`s`$ equally spaced sites, whose total is $`m=s^2`$ and whose depth is $`\Theta(s)`$. Account for the latter circuit's borrowed width and parallel register bandwidth.
 
 **Dependencies and story role:** [M24](#m24), [M26](#m26), [M27](#m27). The theorem is translated into its physical and architectural significance.
 
 **Conceptual connection:** Sublinear depth requires both $`k=o(n)`$ and $`m/k\to\infty`$. At fixed $`k`$, sublinear but growing workspace still leaves diverging depth until the workspace becomes linear in $`n`$.
 
-**Source pointers:** [Three regimes](../science/interpretation.md#three-regimes); [separation example](../science/interpretation.md#a-regime-missed-by-distance-and-gap-alone).
+**Source pointers:** [Three regimes](../science/interpretation.md#three-regimes); [capacity separation](../science/interpretation.md#a-regime-missed-by-distance-and-gap-alone); [co-located capacity and ledger](../science/prescribed_capacity.md#co-located-capacity-can-be-used-in-parallel).
 
 <a id="m29"></a>
 ### M29. Attribution and the kinds of evidence
@@ -448,7 +448,7 @@ Read [the learning route](README.md) for orientation, [the model](../science/mod
 
 **Dependencies and story role:** [M09](#m09), [M20](#m20), [M25](#m25), [M27](#m27), [M28](#m28). The complete result is placed in its evidential and scholarly context.
 
-**Conceptual connection:** The contribution is the matched variable-capacity statement with explicit contracts. Finite checks neither prove arbitrary-circuit lower bounds nor establish exhaustive originality.
+**Conceptual connection:** The contribution includes the matched variable-capacity statement and the attained prescribed-profile law with explicit contracts. Finite checks verify complete register permutations and resource counts; they neither prove arbitrary-circuit lower bounds nor establish exhaustive originality.
 
 **Source pointers:** [Related work and attribution](../references/RELATED_WORK.md); [finite verification and its limits](../verification/README.md).
 
@@ -459,10 +459,10 @@ Read [the learning route](README.md) for orientation, [the model](../science/mod
 
 **Central question:** What does catalytic quantum routing establish as one coherent resource statement?
 
-**Understanding target:** Explain how opposite flow supplies the construction, why local initialized capacity limits its rate, and how the matched frontier follows. State the exact arbitrary-catalyst and approximate product-pure conclusions with their proper return contracts, placement optimization, and scope.
+**Understanding target:** Explain how opposite flow supplies the construction, why local initialized capacity limits its rate, and how both matched depth laws follow. State the exact arbitrary-catalyst optimized frontier and the product-pure prescribed-profile theorem with their proper return contracts, placement choices, bandwidth and borrowed-resource costs.
 
 **Dependencies and story role:** [M14](#m14), [M17](#m17), [M26](#m26), [M27](#m27), [M28](#m28), [M29](#m29). This synthesizes the two phases from local mechanisms to the global contribution.
 
 **Conceptual connection:** The results permit arbitrary borrowed width while charging initialized work. They do not establish the general fixed-error capacity frontier for correlated mixed catalysts or solve routing with measurements, teleportation, or unrestricted connectivity.
 
-**Source pointers:** [Authoritative theorem](../science/model.md#the-attained-frontier); [operational interpretation](../science/interpretation.md); [boundaries](../science/interpretation.md#boundaries-of-the-result); [scientific account](../science/README.md).
+**Source pointers:** [Optimized frontier](../science/model.md#the-attained-frontier); [prescribed-profile theorem](../science/prescribed_capacity.md#profile-theorem); [operational interpretation](../science/interpretation.md); [boundaries](../science/interpretation.md#boundaries-of-the-result); [scientific account](../science/README.md).

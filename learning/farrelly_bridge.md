@@ -199,3 +199,26 @@ When $`n=L^2`$ and $`k=m=L`$, propagation distance and balanced anchor spacing a
 Total capacity does not specify placement. The [gap theorem](../science/placement.md#gap-theorem) treats arbitrary initialized states without requiring their return. If a $`4D`$-site causal neighborhood contains no initialized register and $`4D\lt n`$, the circuit can be lifted locally to an infinite chain. A primary local-stability theorem of [Ranard, Walter, and Witteveen](../references/RELATED_WORK.md#rww2022) then contradicts the shift's nonzero index at reduced-channel diamond error at most $`1/192`$. This gives $`D\ge\lceil g/4\rceil`$ for largest anchor spacing $`g`$.
 
 The optimized frontier, the arbitrary-state gap theorem, and the product-pure local capacity law address different resource questions. Their hypotheses remain visible in the [interpretation](../science/interpretation.md). The [verification programs](../verification/README.md) check explicit finite schedules and geometry; the analytical proofs establish the general claims.
+
+
+## 8. Use all the capacity at a fixed layout
+
+Farrelly's Sections 3.1 and 5.1 supply the local-circuit and paired-flow language for the next question: what if the initialized qubits already occupy prescribed sites? The [profile theorem](../science/prescribed_capacity.md) is the project-specific answer. It keeps the return contracts from Section 2 and counts the parallel borrowed rails that implement it.
+
+For a shift by $`k`$, look backward from every cut until $`k`$ initialized qubits have been encountered. The largest required distance is $`R_k(\mathbf m)`$. This counts several qubits at one site separately. The shallow spectral argument from Section 6 requires $`D\ge R_k`$, while propagation requires $`D\ge k`$. If the circuit is deeper than a quarter of the ring, the linear scale already applies. The resulting necessary order is $`\min\{n,\max(k,R_k)\}`$.
+
+The construction reaches that order. Partition the ring into blocks whose lengths are between $`L=\max(k,R_k)`$ and $`2L`$. Each contains at least $`k`$ initialized qubits. Temporarily exchange these zeros with borrowed endpoint registers, using separate local rails for simultaneous exchanges. Save each outgoing tail in those endpoint registers, rotate each block, receive the previous tail, and reverse the temporary relocation. Every borrowed input label returns exactly, even if it was initially entangled with a reference. Selected zero labels cycle among blocks, so the initialized product state returns.
+
+A concrete example has 100 data sites and a shift of ten sites. Put ten initialized qubits at each site $`0,10,\ldots,90`$, for 100 initialized qubits in total. Every ten-site window contains an anchor, so $`R_{10}=10`$. Use ten blocks of length ten. Their internal rotations are identity: each block consists entirely of its outgoing tail.
+
+| Compiled stage | Depth |
+|---|---:|
+| Relocate ten initialized qubits per block to its right endpoint | 21 |
+| Save every outgoing tail at its endpoint | 21 |
+| Receive the previous block's tail | 23 |
+| Undo the relocation | 21 |
+| Total | 86 |
+
+These counts use the implementation's endpoint-inclusive borrowed rails, including on-site SWAPs. The complete circuit uses 2,300 borrowed qubits and 6,800 SWAPs. It moves all 100 unknown data qubits and returns the work. The same compiler works on an arbitrary profile, with a path fallback when short blocks cannot be supplied.
+
+The depth gain uses many different registers at one physical site in parallel. It does not establish the same bound for a device permitting only one two-qubit gate per site per layer. Known product-pure initialized work is also essential to the profile theorem's return and lower-bound claims; the broader exact arbitrary-catalyst result from Section 7 remains a separate theorem. [Milestones M26–M30](milestones.md#m26) connect these statements and their limitations.

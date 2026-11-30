@@ -18,11 +18,12 @@ python verification/run_all.py --output verification/results.json
 
 The [recorded result](results.json) was obtained by this command. It reports the Python version, finite domains, and actual case counts. A check failure raises an exception and gives a nonzero process exit status.
 
-The two programs can also be run individually:
+The programs can also be run individually:
 
 ```bash
 python verification/routing.py
 python verification/check_geometry.py
+python verification/profile_routing.py
 ```
 
 ## What the routing checks cover
@@ -50,6 +51,36 @@ python verification/routing.py --max-n 9 --path-max-n 64 --balanced-max-n 32
 ```
 
 The arbitrary-subset enumeration is exponential in its first limit.
+
+## Prescribed-capacity compiler
+
+[profile_routing.py](profile_routing.py) generates every local SWAP layer of the [prescribed-profile construction](../science/prescribed_capacity.md). The program computes the radius with a sliding-window algorithm and compares it with an independent direct backward-window oracle.
+
+Each data, initialized, borrowed endpoint and rail qubit has a distinct input label. The expected output is the **complete** permutation $`T_k\otimes\Pi_A\otimes I_B`$: data shift, selected initialized labels cycle among blocks, and every borrowed label returns to its original register. Thus the check tests more than return of zero values. Invariance of the selected identical zero product supplies initialized-state return; arbitrary superpositions and reference correlations follow from the register-permutation identity.
+
+The default run covers:
+
+| Domain or check | Actual coverage |
+|---|---|
+| Exhaustive profiles | Every site capacity in $`\{0,1,2\}`$ for $`2\le n\le7`$, every $`1\le k\le\lfloor n/2\rfloor`$, both shift orientations |
+| Reproducible random profiles | 12 profiles for each $`8\le n\le80`$, capacities in $`\{0,1,2,3\}`$, both orientations; seed 271828 |
+| Co-located capacity family | $`n=s^2,k=s`$, $`s`$ qubits at each of $`s`$ anchors, for $`5\le s\le12`$, both orientations |
+| Complete generated circuits | 20,632, including 1,170 profile circuits and 19,462 path fallbacks |
+| Legal layers and SWAPs | 201,130 layers and 2,057,592 SWAPs |
+| Resource checks | Depth at most $`25\Phi`$, borrowed width at most $`5nk`$, SWAPs at most $`15nk`$ |
+| Return failure detection | Removing the final relocation-return layer is rejected |
+
+The cases include insufficient total initialized capacity, multiply occupied sites, a block of length exactly $`k`$ with no internal rotation, and rails crossing the wraparound bond. The maximum observed depth divided by $`\Phi`$ is 14. These finite values do not establish an optimal constant.
+
+The uniform rail compiler includes a borrowed qubit at each endpoint site as well as every intermediate path site. A physical path of length $`\ell`$ therefore uses $`2\ell+3`$ SWAPs, including on-site endpoint gates. The code and written ledger use this same convention.
+
+Optional limits and a separate result file are supported:
+
+```bash
+python verification/profile_routing.py --max-n 7 --random-max-n 80 --samples 12 --output profile-results.json
+```
+
+These are finite implementation and resource checks. The general proof of the profile construction and the analytical arbitrary-circuit lower bound have their separate roles.
 
 ## What the geometry checks cover
 

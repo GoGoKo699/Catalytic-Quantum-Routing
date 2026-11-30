@@ -1,6 +1,6 @@
 # Related work and attribution
 
-Primary-source check: **24 October 2026**. This is a targeted comparison with the closest results located, not an exhaustive novelty claim. Bibliographic records are in [references.bib](references.bib). The [model](../science/model.md) and its return conditions are essential to every comparison below.
+Base primary-source check: **24 October 2026**. Prescribed-profile comparison: **30 November 2026**. This is a targeted comparison with the closest results located, not an exhaustive novelty claim. Bibliographic records are in [references.bib](references.bib). The [model](../science/model.md) and its return conditions are essential to every comparison below.
 
 ## The question being compared
 
@@ -51,6 +51,14 @@ The [upper construction](../science/constructions.md) is a sparse scheduling of 
 The [fixed-placement theorem](../science/placement.md) has a different role. An interval containing no initialized register allows the circuit to be compared locally with a shift. Ranard–Walter–Witteveen Proposition 4.10 supplies the dimension-independent contradiction. This theorem allows arbitrary initial catalyst correlations and does not need catalyst return, but it concerns empty spatial intervals. It does not by itself count multiple initialized qubits at one site or establish the $`nk`$ throughput factor.
 
 The original GNVW QCA index is multiplicative, with the identity assigned one. The logarithmic convention used in Ranard–Walter–Witteveen is additive, with the identity assigned zero. Statements about trivial index must be read in the relevant convention.
+
+## Prescribed-profile attainability
+
+The [prescribed-capacity theorem](../science/prescribed_capacity.md) adds a separate statement for a fixed profile $`\mathbf m`$ of known product-pure initialized qubits. Its depth is $`\Theta(\min\{n,\max(k,R_k(\mathbf m))\})`$, where $`R_k`$ is the capacity radius already identified by the local spectral converse. The contribution is attainment for arbitrary irregular profiles, including multiple qubits at a single site, while preserving the full borrowed identity channel. It is not an extension of the fixed-error theorem to mixed correlated catalysts.
+
+Local endpoint exchanges and stable block-exchange SWAP schedules are elementary routing ingredients. The construction combines them with short-block capacity selection, temporary relocation, and inverse relocation. Its complete permutation proof verifies that no borrowed input is consumed or moved permanently. It charges $`O(nk)`$ borrowed qubits and SWAPs and relies on simultaneous gates on distinct registers at a site. The earlier repeated single-register-per-anchor circuit need not attain this profile law.
+
+The QCA index and Yin–Lucas–Stephen spectral method remain the lower-bound antecedents described above. They do not by themselves construct the prescribed-profile upper circuit. General graph routing or an inverse-copy catalyst also does not specify this capacity radius with its return and bandwidth contracts. The bounded comparison concerns this consequence, rather than first use of ancillas, borrowed registers, endpoint SWAPs, or a shift paired with its inverse.
 
 ## What separates the resource statement from its endpoints
 
