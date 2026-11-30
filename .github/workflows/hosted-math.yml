@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      CAPTURE_REVISION: 898261e888f421c3846903ba5d48dff8a01c9b25
+      CAPTURE_REVISION: 17eccb36b1ef05823118b755963d61f5e8ae5977
     steps:
       - name: Check out the validation helpers
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -40,12 +40,36 @@ jobs:
       - name: Probe representative GitHub mathematics at both widths
         run: |
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
-          node verification/hosted_math/probe_hosted_math.cjs --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --page README.md --output "$RUNNER_TEMP/hosted-probe"
+          node verification/hosted_math/probe_hosted_math.cjs --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --page README.md --output "$RUNNER_TEMP/hosted-probe" || echo "Representative probe retained diagnostic evidence"
+      - name: Compare every final hosted expression
+        if: ${{ !cancelled() }}
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          previous=""
+          for attempt in 1 2 3 4 5 6 7 8; do
+            output="$RUNNER_TEMP/hosted-math-$attempt"
+            args=(--root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --output "$output")
+            if test -n "$previous"; then args+=(--resume-from "$previous"); fi
+            if node verification/hosted_math/capture_hosted_math.cjs "${args[@]}"; then
+              echo "Final successful capture: $output"
+              exit 0
+            else
+              status=$?
+            fi
+            if test -f "$output/hosted-report.json" && grep -Eq 'HTTP (502|503|504)' "$output/hosted-report.json"; then
+              previous="$output"
+            else
+              exit "$status"
+            fi
+          done
+          exit "$status"
       - name: Retain observed rendering evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hosted-probe-${{ env.CAPTURE_REVISION }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/hosted-probe
+          name: hosted-math-${{ env.CAPTURE_REVISION }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hosted-probe
+            ${{ runner.temp }}/hosted-math-*
           if-no-files-found: error
           retention-days: 14

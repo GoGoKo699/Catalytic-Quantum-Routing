@@ -4,7 +4,7 @@
 
 Translating every quantum register around a ring by one site is a local target operation, yet a circuit without initialized work needs depth proportional to the ring size. A second set of registers can carry an opposite flow and make the translation shallow. This project quantifies the intermediate regime: the optimal depth when the amount of initialized work and the translation distance both vary.
 
-The data occupy an $`n`$-site ring and move by $`k`$ sites, where $`1\le k\le\lfloor n/2\rfloor`$. Gates are unitary and geometrically nearest-neighbor. There are $`m`$ initialized ancillary qubits, with placement chosen as part of the implementation, and arbitrarily many borrowed registers. Initialized work must return to its specified state; borrowed work must undergo the identity channel, including preservation of its reference correlations.
+The data occupy an $`n`$-site ring and move by $`k`$ sites, where $`1\le k\le\lfloor n/2\rfloor`$. Gates are unitary and geometrically nearest-neighbor. Initialized work must return to its specified state; borrowed work must undergo the identity channel, including preservation of its reference correlations. Two depth laws address complementary hardware choices: optimize the locations of $`m`$ initialized qubits, or keep the complete site-by-site capacity profile fixed.
 
 ## Main result
 
@@ -50,6 +50,22 @@ For example, take $`n=L^2`$ and $`k=m=L`$. With evenly placed work, both the tra
 
 ## Circuits and physical resources
 
+### Prescribed capacity at every site
+
+Let $`m_i`$ initialized qubits occupy site $`i`$. Let $`R_k(\mathbf m)`$ be the shortest length for which every cyclic window contains at least $`k`$ initialized qubits, with $`R_k=+\infty`$ if the total is below $`k`$. For known product-pure initialized work and full joint-output diamond error $`0\le\epsilon<1`$,
+
+```math
+\Phi=\min\{n,\max\{k,R_k(\mathbf m)\}\},
+\qquad
+\frac{\Phi}{4}\le D_{\rm prof}^*\le25\Phi.
+```
+
+The [profile theorem and compiler](science/prescribed_capacity.md) attain this order with exact local SWAP circuits. They collect $`k`$ initialized qubits within short blocks, save each block's outgoing data, rotate the remaining data, receive the previous block's tail, and undo the temporary relocation. All borrowed quantum information returns to its original register. The construction pays at most $`5nk`$ borrowed qubits and $`15nk`$ SWAPs; distinct registers at one site can operate in parallel.
+
+For example, put $`s`$ initialized qubits at each of $`s`$ anchors spaced by $`s`$ sites, with $`n=s^2`$ and $`k=s`$. Then $`R_k=s`$ and optimal depth is $`\Theta(s)`$. Repeating one-register-per-anchor counterflow would cost $`\Theta(s^2)`$. The difference uses both the available co-located capacity and the charged borrowed rails.
+
+### Circuits when placement can be chosen
+
 Two exact constructions give the upper bound:
 
 | Construction | Initialized qubits used | Depth | SWAP gates |
@@ -80,6 +96,7 @@ The connected account is organized by scientific topic:
 | [Capacity at nonzero error](science/approximate_capacity.md) | A local rank obstruction for product-pure work with joint return |
 | [Constructions](science/constructions.md) | Explicit schedules, ancillary permutations, depth, and gate counts |
 | [Spatial placement](science/placement.md) | A dimension-independent empty-interval obstruction and local capacity conditions |
+| [Prescribed capacity profiles](science/prescribed_capacity.md) | Matching depth for every fixed product-pure profile, an exact local compiler, and its borrowed-width ledger |
 | [Interpretation and boundaries](science/interpretation.md) | Resource regimes, borrowed work, mixed-state return, and excluded extensions |
 | [Related work](references/RELATED_WORK.md) | Closest primary sources, inherited mechanisms, and the precise comparison |
 | [Verification](verification/README.md) | Runnable finite checks, recorded outputs, and their evidential limits |
@@ -96,11 +113,11 @@ The [30-milestone map](learning/milestones.md) organizes understanding into **14
 
 ## Scope and attribution
 
-The shift obstruction, the pure/mixed domain-wall method, and the dense inverse-copy construction have established predecessors. The contribution developed here is their capacity accounting for variable $`n,k,m`$, with explicit return contracts and a matching sparse construction. The [source comparison](references/RELATED_WORK.md) attributes those ingredients and records the bounded literature check.
+The shift obstruction, the pure/mixed domain-wall method, and the dense inverse-copy construction have established predecessors. The contribution developed here is their capacity accounting for variable $`n,k,m`$, with explicit return contracts, a matching sparse construction, and an attained local-capacity radius law for prescribed product-pure layouts. The [source comparison](references/RELATED_WORK.md) attributes those ingredients and records the bounded literature check.
 
 Exact return of a mixed catalyst means restoration of its complete physical state. It does not require preservation of an inaccessible external purification. Arbitrary borrowed work has that stronger reference-preserving identity contract. The general fixed-error capacity theorem is restricted to product-pure initialized work; a separate small-error gap theorem permits arbitrary initialized states without requiring their return.
 
-The frontier optimizes placement. A matching characterization for every prescribed irregular capacity profile is not asserted. The numerical checks verify finite schedules and witness geometry; the general lower bounds rest on the written proofs.
+The $`F(n,k,m)`$ frontier optimizes placement. The separate $`\Phi(n,k,\mathbf m)`$ theorem fixes the complete profile and assumes product-pure initialized work. Its shallow compiler uses $`O(nk)`$ borrowed width and parallel local register bandwidth. The numerical checks verify finite schedules and witness geometry; the general lower bounds rest on the written proofs.
 
 ## Reproduce the finite checks
 

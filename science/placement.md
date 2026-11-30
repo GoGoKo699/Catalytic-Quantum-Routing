@@ -208,6 +208,14 @@ D\ge\min\{q+1,R_k(\mathbf m)\},
 \qquad D\ge k.
 ```
 
-For $`k=1`$ and at least one occupied site, $`R_1(\mathbf m)=g(C)`$. For larger $`k`$, nearby registers can contribute several qubits, but capacity concentrated far from a cut cannot satisfy (6) at small depth. No matching characterization for every fixed capacity profile is asserted by (7); it is the placement-sensitive necessary condition proved by the local spectral argument.
+For $`k=1`$ and at least one occupied site, $`R_1(\mathbf m)=g(C)`$. For larger $`k`$, nearby registers can contribute several qubits, but capacity concentrated far from a cut cannot satisfy (6) at small depth. Equation (7) is the placement-sensitive necessary condition supplied by the local spectral argument. The [prescribed-profile theorem](prescribed_capacity.md) supplies its matching construction:
+
+```math
+D_{\rm prof}^*(n,k,\mathbf m;\epsilon)
+=\Theta\!\left(\min\{n,\max(k,R_k(\mathbf m))\}\right),
+\qquad 0\le\epsilon<1.
+```
+
+Its borrowed rails relocate known pure initialized qubits only within short blocks, then return every borrowed register. The $`O(nk)`$ width and SWAP counts and the parallel-register layer convention are stated in that theorem. This is a product-pure placement law, while the arbitrary-state gap theorem above retains its separate hypotheses.
 
 The gap theorem and the local capacity theorem should be used with their respective hypotheses. The former allows arbitrary initialized states, requires only a reduced-channel error at most $`1/192`$, and does not require return. The latter allows full joint-return error below one, requires product-pure initialized work, and detects the number of qubits needed in each short window.
