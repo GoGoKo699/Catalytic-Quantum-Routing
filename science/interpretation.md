@@ -41,7 +41,9 @@ Total capacity does not specify a layout. For a one-site shift, placing many ini
 
 For product-pure work at full diamond error below one, the local capacity theorem gives a more demanding condition for a $`k`$-site shift: every one-sided $`D`$-site interval must contain at least $`k`$ initialized qubits in the shallow regime. This distinguishes capacity from mere coverage. One ancillary qubit in every long interval is sufficient to remove an empty-gap witness, but it need not provide the throughput needed for a larger shift.
 
-The optimized frontier chooses an appropriate layout. It does not assert that every placement of $`m`$ qubits attains it, or that the local necessary condition alone characterizes the optimal depth for every nonuniform placement.
+The optimized frontier chooses an appropriate layout. For a fixed known product-pure layout, the [prescribed-capacity theorem](prescribed_capacity.md) makes the local requirement attainable: optimal depth is $`\Theta(\min\{n,\max(k,R_k(\mathbf m))\})`$. Its lower bound holds below complete joint-output error one, and its upper construction is exact.
+
+This can improve on repeating sparse-anchor counterflow. With $`n=s^2`$, shift $`k=s`$, and $`s`$ initialized qubits at each of $`s`$ equally spaced anchors, every $`s`$-site window contains $`k`$ qubits. Hence $`R_k=s`$ and depth is $`\Theta(s)`$, using the available capacity at each anchor simultaneously. The repeated single-register schedule costs $`\Theta(s^2)`$. The improvement pays $`O(nk)`$ borrowed qubits and SWAPs and uses simultaneous gates on distinct registers at the same site.
 
 ## Initialized and borrowed work
 
@@ -100,6 +102,8 @@ The maximally mixed counterflow construction does not satisfy this stronger cond
 The exact proof chooses a spatial profile in which all uninitialized registers near one cut are pure and those near the other cut are completely mixed. The dimension of the borrowed registers can be arbitrarily large. Their entropy is part of the witness, but they return unchanged and therefore contribute no net target entropy change.
 
 The only term that can lower the entropy at the relevant crossing patches is bounded by the logarithmic dimension of the initialized registers there. For the approximate pure-work proof, the borrowed dimensions enter a flat rank $`r`$ on the initial half-ring and cancel against the same $`r`$ in the target spectral bound. Both mechanisms depend on the full borrowed return contract.
+
+The prescribed-profile upper construction does use borrowed registers: its dedicated rails permit many endpoint exchanges to occur simultaneously. Their complete action is identity after the circuit, not identity at every intermediate step. Thus independence of borrowed width in a converse does not mean that borrowed registers have no constructive role. The stated $`5nk`$ width bound exposes this architectural cost.
 
 ## Boundaries of the result
 

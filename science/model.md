@@ -22,7 +22,7 @@ For qubit workspace, $`A_i`$ consists of $`m_i`$ qubits and $`M=m=\sum_i m_i`$. 
 
 A depth-$`D`$ circuit is a product of $`D`$ layers of unitary gates. Every gate is supported within one site or two neighboring sites, and gates in a layer act on disjoint registers. There are no measurements, resets during the circuit, instantaneous distant gates, or classical feedforward. On-site gates count toward depth. No restriction to Clifford gates or SWAP gates is imposed on the lower bounds.
 
-The lower-bound proofs also permit arbitrary gates on the full registers of one or two adjacent sites, provided each layer has propagation radius at most one. The upper constructions use only two-qubit SWAP gates. A stricter convention allowing only disjoint *sites* per layer changes the constructions by at most a constant coloring factor; the displayed finite constants refer to the disjoint-register convention.
+The lower-bound proofs also permit arbitrary gates on the full registers of one or two adjacent sites, provided each layer has propagation radius at most one. The upper constructions use two-qubit SWAP gates, with local basis changes when needed for a specified initialized state. A layer may use many distinct registers at one physical site or bond simultaneously. This register bandwidth is an actual resource assumption, especially for the [prescribed-profile compiler](prescribed_capacity.md). A model allowing only one two-qubit gate per site per layer needs a separate scheduling analysis.
 
 The initialized state $`\sigma_A`$ is fixed independently of the input and can be chosen as part of the implementation. It can be spatially entangled or mixed unless a theorem explicitly requires a product-pure state. Supplying such states enlarges the class against which the converse is proved. The matching upper bound needs only an on-site product state, whose preparation adds at most constant depth.
 
@@ -167,6 +167,17 @@ For a one-site shift, a different [placement theorem](placement.md) gives an obs
 
 The total-capacity theorem, the local pure-work capacity requirement, and the arbitrary-state gap theorem have different hypotheses. None is used outside its stated domain.
 
+The local pure-work condition is attained for every prescribed qubit-capacity profile. With $`R_k(\mathbf m)`$ defined by the requirement of $`k`$ initialized qubits in every window, the [profile theorem](prescribed_capacity.md#profile-theorem) proves
+
+```math
+\frac14\min\{n,\max(k,R_k)\}
+\le D_{\rm prof}^*(n,k,\mathbf m;\epsilon)
+\le25\min\{n,\max(k,R_k)\},
+\qquad 0\le\epsilon<1.
+```
+
+Placement and the known product-pure initialized state are fixed in this minimum. The upper circuit is exact and uses at most $`5nk`$ borrowed qubits and $`15nk`$ SWAPs. This additional statement preserves the broader exact arbitrary-catalyst theorem above; it supplies no arbitrary-mixed-state approximate profile law.
+
 ## Proof map
 
 | Claim | Authoritative argument |
@@ -175,6 +186,7 @@ The total-capacity theorem, the local pure-work capacity requirement, and the ar
 | Constant-error capacity for product-pure work | [Rank and spectrum obstruction](approximate_capacity.md) |
 | Matching circuits and charged SWAP counts | [Routing constructions](constructions.md) |
 | Fixed-placement obstruction with arbitrary initialized states | [Spatial placement and index](placement.md) |
+| Matching depth for every prescribed product-pure qubit profile | [Local compiler and capacity radius](prescribed_capacity.md) |
 | Operational meaning, examples, and boundary cases | [Interpretation](interpretation.md) |
 
 The finite verification checks the explicit schedules and algebraic examples. The universal lower bounds are established by these analytical arguments and the cited index theorem.

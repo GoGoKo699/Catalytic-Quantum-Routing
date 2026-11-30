@@ -14,6 +14,187 @@
       "touching_patch_geometry_cases": 25,
       "window_count_cases": 1225
     },
+    "profile_routing": {
+      "boundary_checks": [
+        "block_length_equals_shift",
+        "colocated_initialized_qubits",
+        "insufficient_total_capacity",
+        "left_shift",
+        "missing_return_layer_rejected",
+        "wraparound_rail"
+      ],
+      "colocated_examples": [
+        {
+          "borrowed": 325,
+          "depth": 46,
+          "direction": 1,
+          "k": 5,
+          "n": 25,
+          "radius": 5,
+          "swaps": 950
+        },
+        {
+          "borrowed": 325,
+          "depth": 46,
+          "direction": -1,
+          "k": 5,
+          "n": 25,
+          "radius": 5,
+          "swaps": 950
+        },
+        {
+          "borrowed": 540,
+          "depth": 54,
+          "direction": 1,
+          "k": 6,
+          "n": 36,
+          "radius": 6,
+          "swaps": 1584
+        },
+        {
+          "borrowed": 540,
+          "depth": 54,
+          "direction": -1,
+          "k": 6,
+          "n": 36,
+          "radius": 6,
+          "swaps": 1584
+        },
+        {
+          "borrowed": 833,
+          "depth": 62,
+          "direction": 1,
+          "k": 7,
+          "n": 49,
+          "radius": 7,
+          "swaps": 2450
+        },
+        {
+          "borrowed": 833,
+          "depth": 62,
+          "direction": -1,
+          "k": 7,
+          "n": 49,
+          "radius": 7,
+          "swaps": 2450
+        },
+        {
+          "borrowed": 1216,
+          "depth": 70,
+          "direction": 1,
+          "k": 8,
+          "n": 64,
+          "radius": 8,
+          "swaps": 3584
+        },
+        {
+          "borrowed": 1216,
+          "depth": 70,
+          "direction": -1,
+          "k": 8,
+          "n": 64,
+          "radius": 8,
+          "swaps": 3584
+        },
+        {
+          "borrowed": 1701,
+          "depth": 78,
+          "direction": 1,
+          "k": 9,
+          "n": 81,
+          "radius": 9,
+          "swaps": 5022
+        },
+        {
+          "borrowed": 1701,
+          "depth": 78,
+          "direction": -1,
+          "k": 9,
+          "n": 81,
+          "radius": 9,
+          "swaps": 5022
+        },
+        {
+          "borrowed": 2300,
+          "depth": 86,
+          "direction": 1,
+          "k": 10,
+          "n": 100,
+          "radius": 10,
+          "swaps": 6800
+        },
+        {
+          "borrowed": 2300,
+          "depth": 86,
+          "direction": -1,
+          "k": 10,
+          "n": 100,
+          "radius": 10,
+          "swaps": 6800
+        },
+        {
+          "borrowed": 3025,
+          "depth": 94,
+          "direction": 1,
+          "k": 11,
+          "n": 121,
+          "radius": 11,
+          "swaps": 8954
+        },
+        {
+          "borrowed": 3025,
+          "depth": 94,
+          "direction": -1,
+          "k": 11,
+          "n": 121,
+          "radius": 11,
+          "swaps": 8954
+        },
+        {
+          "borrowed": 3888,
+          "depth": 102,
+          "direction": 1,
+          "k": 12,
+          "n": 144,
+          "radius": 12,
+          "swaps": 11520
+        },
+        {
+          "borrowed": 3888,
+          "depth": 102,
+          "direction": -1,
+          "k": 12,
+          "n": 144,
+          "radius": 12,
+          "swaps": 11520
+        }
+      ],
+      "counts": {
+        "cases": 20632,
+        "layers": 201130,
+        "max_depth_over_scale": 14.0,
+        "path_circuits": 19462,
+        "profile_circuits": 1170,
+        "swaps": 2057592
+      },
+      "exhaustive": {
+        "n_max": 7,
+        "n_min": 2,
+        "site_capacities": [
+          0,
+          1,
+          2
+        ]
+      },
+      "random": {
+        "n_max": 80,
+        "n_min": 8,
+        "samples_per_n": 12,
+        "seed": 271828
+      },
+      "scope": "Exact symbolic permutations, local register-disjoint layers, and finite resource counts; no arbitrary-circuit lower-bound or priority certification.",
+      "status": "passed"
+    },
     "routing": {
       "balanced_frontier_cases": 11440,
       "balanced_gap_cases": 527,

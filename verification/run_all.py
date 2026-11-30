@@ -22,7 +22,7 @@ def main() -> None:
     args = parser.parse_args()
     directory = Path(__file__).resolve().parent
     results = {}
-    for name in ("routing", "check_geometry"):
+    for name in ("routing", "check_geometry", "profile_routing"):
         completed = subprocess.run(
             [sys.executable, str(directory / f"{name}.py")],
             check=True,
